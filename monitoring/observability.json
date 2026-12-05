@@ -17,6 +17,12 @@
       "file": "monitoring/prometheus/targets.json",
       "destination": "caddy.json",
       "location": "local"
+    },
+    {
+      "kind": "dashboards",
+      "file": "dashboards/caddy.json",
+      "destination": "caddy.json",
+      "location": "central"
     }
   ],
   "retire": [
