@@ -1,0 +1,19 @@
+[Unit]
+Description=Preserve VPN client addresses for the private HTTPS ingress
+After=network-online.target docker.service tailscaled.service
+Wants=network-online.target
+PartOf=tailscaled.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# tailscaled reports systemd readiness before its netfilter rules are installed.
+ExecStartPre=/usr/bin/timeout 120 /bin/sh -c 'until /usr/bin/tailscale status --json 2>/dev/null | /usr/bin/grep -q BackendState.*Running; do /bin/sleep 2; done'
+ExecStart=/usr/sbin/iptables -w 5 -t nat -I POSTROUTING 1 -s 100.64.0.0/10 -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst 100.64.0.5 --ctorigdstport 443 -m comment --comment private-https-client-ip -j RETURN
+ExecStop=-/usr/sbin/iptables -w 5 -t nat -D POSTROUTING -s 100.64.0.0/10 -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst 100.64.0.5 --ctorigdstport 443 -m comment --comment private-https-client-ip -j RETURN
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target tailscaled.service

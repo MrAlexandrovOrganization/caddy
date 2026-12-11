@@ -13,6 +13,14 @@ DNS, DERP и подключение клиентов после каждого �
 совместимые образ и сохранённую до миграции базу; изменения после снимка
 при этом не сохранятся.
 
+На Russia unit `systemd/private-https-client-ip.service` сохраняет адрес
+VPN-клиента для проверки доступа к HTTPS. Установите его отдельно в
+`/etc/systemd/system/`, выполните `systemctl daemon-reload` и перезапустите
+unit. Он ожидает состояния Tailscale Running перед вставкой правила, чтобы
+правило оставалось перед `ts-postrouting` после перезапуска клиента. Проверьте
+порядок правил и HTTPS с другого VPN-узла; изменение unit не развёртывается
+Compose автоматически.
+
 HTTPS reverse proxy для Headscale, OpenCode, Grafana и subscription-publisher.
 OpenCode и Grafana доступны только из VPN: Caddy проверяет адрес TCP-клиента,
 а не `X-Forwarded-For`. Headscale и origin подписок доступны публично.
