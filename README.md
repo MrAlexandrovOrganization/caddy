@@ -392,3 +392,12 @@ import notes_app_vpn notes.mralexandrov.duckdns.org 100.64.0.5:18090 notes-bot-w
 `vpn_only`. `make reload` перечитывает приватный файл, сохраняя его при
 обновлении версионируемого Caddyfile. Для отката используйте прежний импорт
 `notes_mobile_vpn` с тем же адресом мобильного API.
+
+
+## Приватная фотогалерея
+
+На Russia задайте в закрытом `caddy.env` режим `PHOTO_GALLERY_INGRESS=photo_gallery_vpn_site`,
+домен `PHOTO_GALLERY_DOMAIN` и адрес WSL через tailnet в `PHOTO_GALLERY_UPSTREAM`.
+Для домена задайте запись A на tailnet-адрес Caddy и пустой DNS split route в конфигурации Headscale.
+Caddy проверяет фактический адрес подключения до проксирования, сохраняет Host
+и исключает запросы и заголовки из журнала доступа.

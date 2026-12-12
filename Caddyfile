@@ -100,6 +100,23 @@ https://{$HEADSCALE_DOMAIN}, https://{$HEADSCALE_LEGACY_DOMAIN}:8443 {
 
 import {$JELLYFIN_INGRESS:jellyfin_disabled}
 
+(photo_gallery_disabled) {
+}
+
+(photo_gallery_vpn_site) {
+	https://{$PHOTO_GALLERY_DOMAIN} {
+		import safe_access photo-gallery
+		route {
+			import vpn_only
+			reverse_proxy {$PHOTO_GALLERY_UPSTREAM} {
+				header_up Host {http.request.host}
+			}
+		}
+	}
+}
+
+import {$PHOTO_GALLERY_INGRESS:photo_gallery_disabled}
+
 https://{$OPENCODE_DOMAIN} {
 	import safe_access opencode
 	import {$OPENCODE_ACCESS_POLICY:vpn_only}
