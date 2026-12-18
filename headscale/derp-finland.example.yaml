@@ -1,0 +1,14 @@
+regions:
+  901:
+    regionid: 901
+    regioncode: hostkey-finland
+    regionname: Hostkey Finland
+    nodes:
+      - name: 901a
+        regionid: 901
+        hostname: 192.0.2.11
+        ipv4: 192.0.2.11
+        ipv6: none
+        certname: "sha256-raw:REPLACE_WITH_64_LOWERCASE_HEX_DIGITS"
+        derpport: 8443
+        stunport: 3478

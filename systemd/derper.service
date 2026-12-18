@@ -1,0 +1,26 @@
+[Unit]
+Description=Headscale secondary DERP and STUN relay
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+
+[Service]
+DynamicUser=yes
+StateDirectory=derper
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/derper
+EnvironmentFile=/etc/derper.env
+ExecStart=/usr/local/bin/derper -a ${DERP_IP}:8443 -hostname ${DERP_IP} -certmode manual -certdir /var/lib/derper -c /var/lib/derper/derper.json -http-port -1 -stun-port 3478 -verify-clients -home blank
+Restart=always
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

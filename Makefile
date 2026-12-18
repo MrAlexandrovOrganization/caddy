@@ -125,3 +125,12 @@ grafana-check:
 	DOCKER='$(DOCKER)' CADDY_IMAGE='caddy:$(CADDY_VERSION)' python3 -B scripts/check-grafana.py
 
 include makefiles/observability.mk
+
+# Standalone Finland host. Russia uses Headscale's embedded relay.
+.PHONY: derper-build
+derper-build:
+	mkdir -p .runtime/derper
+	GOBIN= CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go install tailscale.com/cmd/derper@$(DERPER_VERSION)
+	@bin="$$(go env GOPATH)/bin"; \
+	if [ "$$(go env GOHOSTOS)/$$(go env GOHOSTARCH)" != linux/amd64 ]; then bin="$$bin/linux_amd64"; fi; \
+	cp "$$bin/derper" .runtime/derper/derper
