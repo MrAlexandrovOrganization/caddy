@@ -10,5 +10,5 @@ regions:
         ipv4: 192.0.2.11
         ipv6: none
         certname: "sha256-raw:REPLACE_WITH_64_LOWERCASE_HEX_DIGITS"
-        derpport: 8443
+        derpport: 443
         stunport: 3478

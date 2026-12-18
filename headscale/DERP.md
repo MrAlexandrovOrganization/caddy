@@ -1,9 +1,14 @@
 # Второй регион Headscale
 
-Finland (901) обслуживает DERP по IPv4 на TCP 8443 и STUN на UDP 3478.
+Finland (901) обслуживает DERP по IPv4 на TCP 443 и STUN на UDP 3478.
 Клиент сверяет SHA-256 полного TLS-сертификата с картой, полученной от
-Headscale. DNS для соединения с 901 не требуется. Порт 443 на Finland
-остаётся за Xray. Прокси VLESS для работы реле не нужен.
+Headscale. DNS для соединения с 901 не требуется. На Finland
+[Caddy L4](https://github.com/MrAlexandrovOrganization/vless-server/tree/8a01fa7e301e08cb4daec52e1de89b0320055042/edge)
+направляет TLS без SNI к derper на TCP 8443 и соединения с SNI к Xray.
+Поле hostname должно оставаться IPv4-адресом. Настройку общего входа
+и ограничение внешнего доступа к 8443 выполняйте по README vless-server.
+Сначала проверьте доступность 443 снаружи, затем публикуйте карту. При
+миграции с 8443 дождитесь обновления карты перед закрытием старого порта.
 
 ## Установка на Finland
 
@@ -13,7 +18,7 @@ amd64 с systemd, OpenSSL, действующий tailscaled этой сети �
 автовыбором toolchain. Версия derper берётся из makefiles/versions.mk.
 Выполните `make derper-build`, передайте `.runtime/derper/derper` и
 `systemd/derper.service` по SSH на Finland и сверьте SHA-256 с локальными.
-Проверьте, что IP назначен хосту, а оба порта свободны.
+Проверьте, что IP назначен хосту, а TCP 8443 и UDP 3478 свободны.
 
 Из каталога с этими двумя файлами выполните от root, заменив адрес примера.
 
