@@ -1,0 +1,23 @@
+[Unit]
+Description=Prefer the common Headscale DERP region on Finland
+After=tailscaled.service
+PartOf=tailscaled.service
+ConditionPathIsSocket=/run/tailscale/tailscaled.sock
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/tailscale debug force-prefer-derp 900
+ExecStop=-/usr/bin/tailscale debug force-prefer-derp 0
+TimeoutStartSec=15
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=tailscaled.service
